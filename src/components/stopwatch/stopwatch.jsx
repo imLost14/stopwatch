@@ -1,0 +1,54 @@
+import "./stopwatch.css";
+import {useState, useRef} from 'react';
+
+const stopwatch = () => {
+    const [time, setTime] = useState(0);
+    const [isRunning, setIsRunning] = useState(false);
+    const intervalRef = useRef(null);
+
+    //funcion
+    const start = () => {
+        if (isRunning) return;
+        setIsRunning(true);
+        intervalRef.current = setInterval(() => {
+            setTime((prevTime) => prevTime + 10);
+        }, 10);
+    };
+
+    const stop = () => {
+        setIsRunning(false);
+        clearInterval(intervalRef.current);
+    };
+
+    const reset = () => {
+        stop()
+        setTime(0);
+    };
+
+    const minutes = Math.floor((time / 60000));
+    const seconds = Math.floor((time % 60000) / 1000);
+    const hundredths = Math.floor((time % 1000) / 10);
+
+    const pad = (unit) => unit.toString().padStart(2, '0');
+
+        
+  return (
+    <div className="stopwatch-container">
+      <h1>Stopwatch</h1>
+      <div className="stopwatch">
+        <div className="time-display">
+          <span className="time-unit">{pad(minutes)}</span>
+          <span className="colon">:</span>
+          <span className="time-unit">{pad(seconds)}</span>
+          <span className="colon">:</span>
+          <span className="time-unit">{pad(hundredths)}</span>
+        </div>
+        <button onClick={start}>Start</button>
+        <button onClick={stop}>Stop</button>
+        <button onClick={reset}>Reset</button>
+      </div>
+    </div>
+  )
+}
+
+export default stopwatch
